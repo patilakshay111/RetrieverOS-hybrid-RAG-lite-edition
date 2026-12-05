@@ -14,13 +14,13 @@ Sign in with your provider key, upload under Documents, ask in Chat (scroll side
 
 | | | |
 | :---: | :---: | :---: |
-| <img width="600" alt="Sign in with your provider key" src="https://github.com/user-attachments/assets/88b4de66-bceb-4998-9de6-b8797f14a40b" /> | <img width="600" alt="Documents indexed" src="https://github.com/user-attachments/assets/632ff58a-be13-468d-8ce0-933133910bee" /> | <img width="600" alt="Fresh chat, ready to ask" src="https://github.com/user-attachments/assets/0b08acfc-5302-4db7-b44d-a8d509011c11" /> |
+| <img width="1000" alt="Sign in with your provider key" src="https://github.com/user-attachments/assets/88b4de66-bceb-4998-9de6-b8797f14a40b" /> | <img width="1000" alt="Documents indexed" src="https://github.com/user-attachments/assets/632ff58a-be13-468d-8ce0-933133910bee" /> | <img width="1000" alt="Fresh chat, ready to ask" src="https://github.com/user-attachments/assets/0b08acfc-5302-4db7-b44d-a8d509011c11" /> |
 
 One question per fresh conversation — grounded answers with citations (scroll sideways):
 
 | | | |
 | :---: | :---: | :---: |
-| <img width="600" alt="Resume summary with citations" src="https://github.com/user-attachments/assets/1098d9bf-31f3-4b90-9d2f-7d5bf43d1699" /> | <img width="600" alt="Physics formulas with rendered math" src="https://github.com/user-attachments/assets/85b2ac4b-3426-4bdf-a4e2-75266d35e55b" /> | <img width="600" alt="Character roster with Sources" src="https://github.com/user-attachments/assets/fe3ba500-7e5d-4f5a-a288-236016053efa" /> |
+| <img width="1000" alt="Resume summary with citations" src="https://github.com/user-attachments/assets/1098d9bf-31f3-4b90-9d2f-7d5bf43d1699" /> | <img width="1000" alt="Physics formulas with rendered math" src="https://github.com/user-attachments/assets/85b2ac4b-3426-4bdf-a4e2-75266d35e55b" /> | <img width="1000" alt="Character roster with Sources" src="https://github.com/user-attachments/assets/fe3ba500-7e5d-4f5a-a288-236016053efa" /> |
 
 ## Start here (2 minutes)
 
