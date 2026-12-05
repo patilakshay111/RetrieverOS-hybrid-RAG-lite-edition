@@ -1,0 +1,21 @@
+# Caddy front door: automatic HTTPS for {$DOMAIN}, static SPA + API proxy.
+# Same-origin throughout, so the browser calls /v1/* on the Caddy domain.
+{$DOMAIN} {
+	encode gzip
+
+	root * /srv/retrieveros/web
+
+	handle /v1/* {
+		reverse_proxy localhost:8000
+	}
+	handle /healthz {
+		reverse_proxy localhost:8000
+	}
+	handle /readyz {
+		reverse_proxy localhost:8000
+	}
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

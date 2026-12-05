@@ -1,0 +1,21 @@
+[Unit]
+Description=RetrieverOS Lite API (uvicorn, single worker)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=retrieveros
+WorkingDirectory=/srv/retrieveros/app
+EnvironmentFile=/srv/retrieveros/app/.env
+Environment=PYTHONPATH=/srv/retrieveros/app/src
+# Run DB migrations before (re)starting the API.
+ExecStartPre=/srv/retrieveros/app/.venv/bin/python -m alembic upgrade head
+ExecStart=/srv/retrieveros/app/.venv/bin/python -m uvicorn rag_pipeline.api:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+# Docling/ONNX model load + first embed can spike; don't let systemd kill it.
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target
