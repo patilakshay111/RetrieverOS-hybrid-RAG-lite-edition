@@ -130,6 +130,16 @@ flowchart LR
     dedupe --> faiss["FAISS IndexFlatIP + chunks.json<br/>one atomic generation"]
     faiss --> current["Atomically publish CURRENT"]
     current --> ready["Ready to query"]
+
+    classDef input fill:#dbeafe,stroke:#0284c7,color:#0c1b2a,stroke-width:2px;
+    classDef process fill:#e0f2fe,stroke:#0891b2,color:#0c1b2a,stroke-width:2px;
+    classDef storage fill:#fef3c7,stroke:#d97706,color:#0c1b2a,stroke-width:2px;
+    classDef provider fill:#d1fae5,stroke:#059669,color:#0c1b2a,stroke-width:2px;
+
+    class upload input;
+    class parse,chunk,dedupe process;
+    class faiss,current,ready storage;
+    class embed provider;
 ```
 
 The index is a set of immutable generations under `data/runtime/index/`;
@@ -139,7 +149,7 @@ automatically. Uploads are content-addressed into `data/runtime/raw/`.
 ### Ask: question → verified answer
 
 ```mermaid
-flowchart TD
+flowchart LR
     q["Question + recent history"] --> smalltalk{"Greeting / thanks / bye?"}
     smalltalk -- Yes --> direct["Instant reply, no model call"]
     smalltalk -- No --> emb["Embed question"]
@@ -154,6 +164,16 @@ flowchart TD
     complete --> score["Blend: 0.4 retrieval + 0.35 citation + 0.25 completeness"]
     score --> done
     done --> save["Save Q&A turn + auto-title conversation"]
+
+    classDef client fill:#dbeafe,stroke:#0284c7,color:#0c1b2a,stroke-width:2px;
+    classDef service fill:#e0f2fe,stroke:#0891b2,color:#0c1b2a,stroke-width:2px;
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#0c1b2a,stroke-width:2px;
+    classDef provider fill:#d1fae5,stroke:#059669,color:#0c1b2a,stroke-width:2px;
+
+    class q,direct client;
+    class emb,hybrid,abstain,done,save service;
+    class smalltalk,gate,fast decision;
+    class gen,verify,complete,score provider;
 ```
 
 Small talk, greetings, and help requests never touch a model. Repeated
@@ -163,7 +183,7 @@ per index generation).
 ### Roster: book → full cast table
 
 ```mermaid
-flowchart TD
+flowchart LR
     sweep["Wide sweep: top-15 hybrid retrieval"] --> names["Extract distinct names<br/>(1 structured call)"]
     names --> loop{"For each person (max 12)"}
     loop --> search["Targeted search on the name"]
@@ -172,6 +192,16 @@ flowchart TD
     loop --> table["Markdown cast table with [n] citations"]
     table --> checked["One batch citation check over the table"]
     checked --> done2["Answer + Sources footer + confidence"]
+
+    classDef client fill:#dbeafe,stroke:#0284c7,color:#0c1b2a,stroke-width:2px;
+    classDef service fill:#e0f2fe,stroke:#0891b2,color:#0c1b2a,stroke-width:2px;
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#0c1b2a,stroke-width:2px;
+    classDef provider fill:#d1fae5,stroke:#059669,color:#0c1b2a,stroke-width:2px;
+
+    class sweep,search client;
+    class table,checked,done2 service;
+    class loop decision;
+    class names,profile provider;
 ```
 
 ### Per-user isolation
@@ -181,6 +211,17 @@ flowchart LR
     key["Sign-in text<br/>(provider key or passphrase)"] --> hash["SHA-256 hash = user ID"]
     hash --> space["Private space:<br/>workspaces, documents,<br/>conversations, keys, settings"]
     space --> models["Provider keys decrypt<br/>per request, never logged"]
+
+    classDef input fill:#dbeafe,stroke:#0284c7,color:#0c1b2a,stroke-width:2px;
+    classDef process fill:#e0f2fe,stroke:#0891b2,color:#0c1b2a,stroke-width:2px;
+    classDef storage fill:#fef3c7,stroke:#d97706,color:#0c1b2a,stroke-width:2px;
+    classDef provider fill:#d1fae5,stroke:#059669,color:#0c1b2a,stroke-width:2px;
+
+    class key input;
+    class hash process;
+    class space storage;
+    class models provider;
+```
 ```
 
 ## Configuration (`.env`)
