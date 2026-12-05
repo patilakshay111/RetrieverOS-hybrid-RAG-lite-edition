@@ -10,6 +10,8 @@ Dashboard: http://localhost:5173 (Chat · Documents · API Key) — API: http://
 
 ## Demo — real session, real documents
 
+![Watch the demo: sign in, upload, ask, cited answers](docs/screenshots/demo-slideshow.gif)
+
 Sign in with your provider key, upload under Documents, ask in Chat:
 
 <img alt="Sign in with your provider key" src="https://github.com/user-attachments/assets/88b4de66-bceb-4998-9de6-b8797f14a40b" />
