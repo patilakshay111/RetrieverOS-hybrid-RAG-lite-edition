@@ -18,12 +18,12 @@ Contributions and issue reports are welcome. See [CONTRIBUTING.md](./CONTRIBUTIN
 
 Running the lightweight variant ([README_LITE.md](./README_LITE.md)): sign in with your provider key, upload under Documents, ask in Chat — one fresh conversation per question:
 
-![Sign in with your provider key](docs/screenshots/page-login.png)
-![Documents: physics booklet, novel, and resume indexed](docs/screenshots/page-documents.png)
-![Fresh chat, ready to ask](docs/screenshots/page-chat-new.png)
-![“Summarize Akshay resume” with citations](docs/screenshots/q1-resume.png)
-![Physics formulas with rendered math](docs/screenshots/q2-projectile.png)
-![Whole-book character roster with Sources](docs/screenshots/q3-roster.png)
+<img width="1887" height="887" alt="image" src="https://github.com/user-attachments/assets/88b4de66-bceb-4998-9de6-b8797f14a40b" />
+<img width="1920" height="886" alt="image" src="https://github.com/user-attachments/assets/632ff58a-be13-468d-8ce0-933133910bee" />
+<img width="1906" height="884" alt="image" src="https://github.com/user-attachments/assets/0b08acfc-5302-4db7-b44d-a8d509011c11" />
+<img width="1917" height="882" alt="image" src="https://github.com/user-attachments/assets/1098d9bf-31f3-4b90-9d2f-7d5bf43d1699" />
+<img width="1920" height="874" alt="image" src="https://github.com/user-attachments/assets/85b2ac4b-3426-4bdf-a4e2-75266d35e55b" />
+<img width="1916" height="887" alt="image" src="https://github.com/user-attachments/assets/fe3ba500-7e5d-4f5a-a288-236016053efa" />
 
 ## Local multi-service stack
 
