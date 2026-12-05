@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Tester? Use the Tester feedback form
+    url: https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/issues/new?template=tester-feedback.yml
+    about: 10-minute test — no code needed, shapes v0.2
+  - name: Documentation / README
+    url: https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition
+    about: Start with README + CONTRIBUTING.md before opening an issue

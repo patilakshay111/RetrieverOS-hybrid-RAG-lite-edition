@@ -1,5 +1,10 @@
 # RetrieverOS Lite — private RAG with per-user keys
 
+[![tests](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/actions/workflows/tests.yml/badge.svg)](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/actions/workflows/tests.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![python: 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+[![node: 24](https://img.shields.io/badge/node-24-brightgreen.svg)](web/package.json)
+
 Single-user-per-key grounded Q&A over your own documents. No accounts, no
 invites, no roles UI. Same hybrid engine as the full project (FAISS dense +
 BM25 sparse → RRF fusion → grounded answers with citation checks), plus a
@@ -20,7 +25,27 @@ Dashboard: http://localhost:5173 (Chat · Documents · API Key) — API: http://
 | :---: | :---: |
 | <img alt="Physics formulas with rendered math" src="https://github.com/user-attachments/assets/85b2ac4b-3426-4bdf-a4e2-75266d35e55b" /> | <img alt="Character roster with Sources" src="https://github.com/user-attachments/assets/fe3ba500-7e5d-4f5a-a288-236016053efa" /> |
 
+> **Call for testers — 10 minutes can shape v0.2.** Start below, upload any
+> PDF, ask 5 questions, then post what worked / what broke in
+> [**Issues → Tester feedback**](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/issues).
+> No signup needed — enter with any 8+ character passphrase, add a real
+> provider key only when you want model answers.
+
 ## Start here (2 minutes)
+
+**One command (recommended):**
+
+```powershell
+# Windows — starts API (:8000) + Web (:5173) in two windows
+powershell -ExecutionPolicy Bypass -File scripts/start-lite.ps1
+```
+
+```bash
+# macOS / Linux
+bash scripts/start-lite.sh
+```
+
+**Manual (two terminals):**
 
 ```powershell
 # API (auto-reloads on save)
@@ -43,14 +68,20 @@ $env:VITE_AUTH_MODE='none'; $env:VITE_API_BASE_URL=''; npm --prefix web run dev
 ### Stop (when you're done)
 
 ```powershell
-# If API / Web are still running in their terminals, just press Ctrl+C in each.
+# One command:
+powershell -ExecutionPolicy Bypass -File scripts/stop-lite.ps1
 
-# If the terminal was closed, kill by port:
+# Or manually: press Ctrl+C in each terminal. If the terminal was closed:
 netstat -ano | findstr :5173
 taskkill /PID <PID> /F   # Web dashboard (http://localhost:5173)
 
 netstat -ano | findstr :8000
 taskkill /PID <PID> /F   # API (http://localhost:8000)
+```
+
+```bash
+# macOS / Linux one command:
+bash scripts/stop-lite.sh
 ```
 
 ## Access model — read this once
@@ -288,3 +319,32 @@ Keycloak + custom broker JAR (direct Google OIDC or no-auth instead),
 Qdrant (local FAISS snapshots), Postgres container (SQLite file), Redis
 (no-op in-memory), Mailpit/SMTP (invite links logged), torch +
 sentence-transformers (reranker off, `RERANKER_ENABLED=false`).
+
+## Why lite? (vs typical RAG starters)
+
+| | RetrieverOS Lite | Typical LangChain template |
+|---|---|---|
+| Retrieval | FAISS dense + BM25 sparse, RRF fusion, confidence gate | Dense-only, no gate |
+| Grounding | Per-claim `[n]` citations + judge verification + completeness score | Raw answer, no audit |
+| Multi-doc people search | Roster pipeline (full-cast table) | Not included |
+| Auth/ops | No-auth local mode, per-user provider keys, SQLite file | Needs Keycloak / Postgres / Redis |
+| Run | `scripts/start-lite.ps1` → 2 processes | Docker cluster |
+
+## Roadmap (help wanted)
+
+- [ ] One-click deploy (single Docker image + hosted demo link)
+- [ ] Benchmark page: hybrid vs dense-only on 10 public docs
+- [ ] More embedding providers verified + model picker UX
+- [ ] Mobile layout pass for Documents + Chat
+- [ ] Import/export workspace (zip) for backup/sharing
+
+Pick one from [Issues](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+or open a tester-feedback issue — small PRs welcome.
+
+## Contributing
+
+Testers and contributors wanted — see [CONTRIBUTING.md](CONTRIBUTING.md) for
+setup (Python 3.11+ + Node 24), offline tests (`python -m pytest`,
+`npm --prefix web test`), and PR checklist. Please star the repo if you try
+it — it helps others find it. See [docs/LAUNCH_KIT.md](docs/LAUNCH_KIT.md)
+for where we're sharing this and how you can help spread the word.

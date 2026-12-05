@@ -1,0 +1,53 @@
+name: Tester feedback
+description: Tried the app for 10 minutes? Post what worked and what broke.
+title: "[test] "
+labels: ["tester-feedback"]
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      placeholder: |
+        OS:
+        Start method: scripts/start-lite.ps1 / .sh / manual / docker
+        Provider + chat model + embedding model:
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documents tested
+      placeholder: |
+        e.g. 40-page novel PDF (scanned?), resume, physics notes with math
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: 5 questions you asked + what happened
+      placeholder: |
+        1. Q → good answer with citations / wrong / abstained?
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: broken
+    attributes:
+      label: What broke or confused you?
+      placeholder: Upload failed? Roster missed names? Key save unclear? Mobile layout?
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Would you use this again?
+      options:
+        - Yes, for my own docs
+        - Maybe, if my issue is fixed
+        - No — tell us why above
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed all API keys from logs/screenshots

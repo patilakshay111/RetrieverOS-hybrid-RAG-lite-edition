@@ -1,0 +1,31 @@
+name: Feature request
+description: Propose an idea. Small, focused requests ship fastest.
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      placeholder: What can't you do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      placeholder: What should happen instead? Mockup / example welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alt
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Would you contribute this?
+      options:
+        - Yes, I can open a PR
+        - I can test a PR
+        - No, idea only

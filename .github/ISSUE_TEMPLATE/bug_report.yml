@@ -1,0 +1,47 @@
+name: Bug report
+description: Something broken? Tell us how to reproduce it.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Started with scripts/start-lite.ps1
+        2. Uploaded <file type/size>
+        3. Asked "<question>"
+        4. Saw <error / wrong answer>
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      placeholder: Expected grounded answer with citations; got ...
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: |
+        OS: Windows 11 / macOS 14 / Ubuntu 22.04
+        Python: 3.11.x (`python --version`)
+        Node: 24.x (`node --version`)
+        Provider + models tested:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshot
+      description: Paste terminal error or API response. NEVER paste API keys.
+      placeholder: Paste traceback or attach screenshot
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed all API keys from logs/screenshots
+        - label: I can reproduce on the latest `master`
