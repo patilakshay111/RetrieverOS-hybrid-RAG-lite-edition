@@ -30,6 +30,16 @@ $env:PYTHONPATH='src'; python -m uvicorn rag_pipeline.api:app --host 127.0.0.1 -
 $env:VITE_AUTH_MODE='none'; $env:VITE_API_BASE_URL=''; npm --prefix web run dev
 ```
 
+1. Open http://localhost:5173 — you'll see the key gate.
+2. **Sign in with your provider key** (`oc_sk-…` or `sk-…`), *or* any memorable
+   passphrase (8+ characters). A private workspace is created automatically.
+3. Upload a document under **Documents**.
+4. Ask in **Chat**. First question names the conversation automatically.
+
+> If you signed in with a passphrase instead of a provider key, open the
+> **API Key** tab afterwards and save a real provider key — the passphrase
+> only identifies your space, it can't pay for model calls.
+
 ### Stop (when you're done)
 
 ```powershell
@@ -42,16 +52,6 @@ taskkill /PID <PID> /F   # Web dashboard (http://localhost:5173)
 netstat -ano | findstr :8000
 taskkill /PID <PID> /F   # API (http://localhost:8000)
 ```
-
-1. Open http://localhost:5173 — you'll see the key gate.
-2. **Sign in with your provider key** (`oc_sk-…` or `sk-…`), *or* any memorable
-   passphrase (8+ characters). A private workspace is created automatically.
-3. Upload a document under **Documents**.
-4. Ask in **Chat**. First question names the conversation automatically.
-
-> If you signed in with a passphrase instead of a provider key, open the
-> **API Key** tab afterwards and save a real provider key — the passphrase
-> only identifies your space, it can't pay for model calls.
 
 ## Access model — read this once
 
