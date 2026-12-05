@@ -25,7 +25,7 @@ if (-not (Test-Path '.env')) {
   Write-Host "No .env found. Copying from .env.lite.example (or .env.example)..." -ForegroundColor Cyan
   if (Test-Path '.env.lite.example') { Copy-Item '.env.lite.example' '.env' }
   elseif (Test-Path '.env.example') { Copy-Item '.env.example' '.env' }
-  Write-Host "Created .env — edit it to add your provider key, then re-run this script." -ForegroundColor Yellow
+  Write-Host "Created .env - edit it to add your provider key, then re-run this script." -ForegroundColor Yellow
 }
 
 # Start API in a new window (Ctrl+C to stop)
