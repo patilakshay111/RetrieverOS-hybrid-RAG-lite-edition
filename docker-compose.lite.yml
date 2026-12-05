@@ -1,0 +1,57 @@
+name: retrieveros-lite
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.lite
+    command: sh -c "alembic upgrade head && uvicorn rag_pipeline.api:app --host 0.0.0.0 --port 8000"
+    env_file:
+      - .env
+    environment:
+      LITE_MODE: "true"
+      APP_ENV: development
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_CHAT_MODEL: ${OPENAI_CHAT_MODEL:-gpt-4o-mini}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+      API_KEY: ${API_KEY:-}
+      # Google direct OIDC (no Keycloak). Set OIDC_AUDIENCE = your Google client ID.
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:-}
+      OIDC_JWKS_URL: ${OIDC_JWKS_URL:-}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:-}
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///./data/runtime/app.db}
+      QDRANT_URL: ""
+      REDIS_URL: ""
+      USER_KEY_ENCRYPTION_KEY: ${USER_KEY_ENCRYPTION_KEY:-}
+      DATA_DIR: /app/data/runtime
+      RERANKER_ENABLED: "false"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      WEB_BASE_URL: ${WEB_BASE_URL:-http://localhost:5173}
+      INVITATION_EXPIRY_HOURS: ${INVITATION_EXPIRY_HOURS:-72}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USE_STARTTLS: ${SMTP_USE_STARTTLS:-false}
+      SMTP_FROM: ${SMTP_FROM:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - lite-data:/app/data/runtime
+
+  dashboard:
+    build:
+      context: ./web
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+        VITE_AUTH_MODE: ${VITE_AUTH_MODE:-none}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+    environment:
+      KEYCLOAK_PUBLIC_ORIGIN: ${KEYCLOAK_PUBLIC_URL:-http://localhost:8080}
+      NGINX_ENVSUBST_FILTER: ^KEYCLOAK_PUBLIC_ORIGIN$
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - api
+
+volumes:
+  lite-data:
