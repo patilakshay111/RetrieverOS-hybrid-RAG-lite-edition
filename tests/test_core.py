@@ -1228,6 +1228,9 @@ def test_conversation_thread_id_is_derived_from_server_scope():
 
 
 def test_postgres_checkpointer_uses_managed_pool_and_runs_setup(monkeypatch):
+    # Optional enterprise extra: skip (don't fail) where it isn't installed,
+    # e.g. lite CI installs only the base dependencies.
+    pytest.importorskip("langgraph.checkpoint.postgres")
     from rag_pipeline import checkpointing
 
     calls = {}
