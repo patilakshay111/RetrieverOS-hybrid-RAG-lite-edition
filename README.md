@@ -30,6 +30,19 @@ $env:PYTHONPATH='src'; python -m uvicorn rag_pipeline.api:app --host 127.0.0.1 -
 $env:VITE_AUTH_MODE='none'; $env:VITE_API_BASE_URL=''; npm --prefix web run dev
 ```
 
+### Stop (when you're done)
+
+```powershell
+# If API / Web are still running in their terminals, just press Ctrl+C in each.
+
+# If the terminal was closed, kill by port:
+netstat -ano | findstr :5173
+taskkill /PID <PID> /F   # Web dashboard (http://localhost:5173)
+
+netstat -ano | findstr :8000
+taskkill /PID <PID> /F   # API (http://localhost:8000)
+```
+
 1. Open http://localhost:5173 — you'll see the key gate.
 2. **Sign in with your provider key** (`oc_sk-…` or `sk-…`), *or* any memorable
    passphrase (8+ characters). A private workspace is created automatically.
