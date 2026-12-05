@@ -117,6 +117,14 @@ function KeyGate() {
           </p>
         </div>
       </section>
+
+      <footer className="app-footer landing-footer">
+        <span>
+          Built by <a href="https://github.com/patilakshay111" target="_blank" rel="noreferrer">Akshay Patil</a>
+        </span>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/patilakshay111/retrieveros-lite" target="_blank" rel="noreferrer">GitHub repo</a>
+      </footer>
     </main>
   );
 }
@@ -177,6 +185,14 @@ function LandingPage() {
           </p>
         </div>
       </section>
+
+      <footer className="app-footer landing-footer">
+        <span>
+          Built by <a href="https://github.com/patilakshay111" target="_blank" rel="noreferrer">Akshay Patil</a>
+        </span>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/patilakshay111/retrieveros-lite" target="_blank" rel="noreferrer">GitHub repo</a>
+      </footer>
     </main>
   );
 }
