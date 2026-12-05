@@ -14,6 +14,17 @@ The RAG workflow is implemented as a LangGraph `StateGraph` with Pydantic state 
 
 Contributions and issue reports are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the development and pull request workflow.
 
+## Demo — RetrieverOS Lite in action (single-user, no Keycloak)
+
+Running the lightweight variant ([README_LITE.md](./README_LITE.md)): sign in with your provider key, upload under Documents, ask in Chat — one fresh conversation per question:
+
+![Sign in with your provider key](docs/screenshots/page-login.png)
+![Documents: physics booklet, novel, and resume indexed](docs/screenshots/page-documents.png)
+![Fresh chat, ready to ask](docs/screenshots/page-chat-new.png)
+![“Summarize Akshay resume” with citations](docs/screenshots/q1-resume.png)
+![Physics formulas with rendered math](docs/screenshots/q2-projectile.png)
+![Whole-book character roster with Sources](docs/screenshots/q3-roster.png)
+
 ## Local multi-service stack
 
 The Compose project is named `retrieveros` (images and volumes are
