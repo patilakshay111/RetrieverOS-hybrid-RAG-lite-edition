@@ -8,7 +8,7 @@ $ports = @(5173, 8000)
 foreach ($port in $ports) {
   $conns = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
   if ($null -eq $conns) {
-    Write-Host "Port $port: nothing listening." -ForegroundColor DarkGray
+    Write-Host "Port ${port}: nothing listening." -ForegroundColor DarkGray
     continue
   }
   $pids = $conns | Select-Object -ExpandProperty OwningProcess -Unique
