@@ -81,3 +81,5 @@ Title: `[Project] Private single-user RAG that runs without Keycloak/Postgres â€
 - [ ] State 10-min tester ask + issue template link
 - [ ] Reply to every comment in first 24h, file bugs as issues
 - [ ] Thank testers in release notes by name
+
+<!-- branch-protection test: safe to close unmerged -->
