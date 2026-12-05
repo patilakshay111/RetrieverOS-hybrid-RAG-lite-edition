@@ -1,6 +1,0 @@
-# Caddy reverse proxy: automatic HTTPS (ACME) for {$DOMAIN}, everything goes
-# to the dashboard's nginx, which serves the SPA and proxies /v1/* to the API.
-{$DOMAIN} {
-	encode gzip
-	reverse_proxy dashboard:80
-}
