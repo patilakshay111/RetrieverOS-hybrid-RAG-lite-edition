@@ -375,6 +375,66 @@ class KnowledgeBase:
                 duplicate_chunks_skipped=skipped,
             )
 
+    # Merge already-embedded documents from a backup into one workspace in a single commit.
+    def restore(
+        self,
+        context: AccessContext,
+        documents: list[DocumentInfo],
+        chunks: list[Chunk],
+        vectors: np.ndarray,
+        raw: dict[str, bytes],
+    ) -> None:
+        if not documents:
+            return
+        sources = {document.source for document in documents}
+        owner = {"workspace_id": context.workspace_id, "owner_id": context.user_id}
+        restored = [
+            chunk.model_copy(
+                update={
+                    **owner,
+                    # Same recipe as ingest(), so a restore by the same user keeps its IDs.
+                    "chunk_id": hashlib.sha256(
+                        (
+                            f"{context.workspace_id}:{context.user_id}:{chunk.source_sha256}:"
+                            f"{chunk.chunking_strategy}:{chunk.chunk_index}:{chunk.text}"
+                        ).encode("utf-8")
+                    ).hexdigest(),
+                }
+            )
+            for chunk in chunks
+        ]
+        with self._write_lock:
+            previous = self._snapshot
+            for document in documents:
+                existing = previous.documents.get(
+                    self._document_key(context.workspace_id, document.source)
+                )
+                if existing is not None:
+                    self._require_document_update(context, existing)
+            kept = [
+                index
+                for index, chunk in enumerate(previous.chunks)
+                if not (chunk.workspace_id == context.workspace_id and chunk.source in sources)
+            ]
+            if kept and restored and previous.vectors.shape[1] != vectors.shape[1]:
+                raise ValueError("Embedding dimensions differ from the existing index.")
+            parts = []
+            if kept:
+                parts.append(previous.vectors[kept])
+            if restored:
+                normalized = np.ascontiguousarray(vectors, dtype=np.float32).copy()
+                faiss.normalize_L2(normalized)
+                parts.append(normalized)
+            all_vectors = np.concatenate(parts) if parts else np.empty((0, 0), dtype=np.float32)
+            catalog = dict(previous.documents)
+            for document in documents:
+                key = self._document_key(context.workspace_id, document.source)
+                catalog[key] = document.model_copy(update=owner)
+                self._save_raw(document.source, document.source_sha256, raw[document.source])
+            self._snapshot = self._commit(
+                [previous.chunks[index] for index in kept] + restored, all_vectors, catalog
+            )
+
     # Remove one named document, its chunks, vectors, catalog rows, and raw file.
     def delete_document(
         self, workspace_id: str, source: str, access_context: AccessContext | None = None
