@@ -50,3 +50,21 @@ jobs:
         run: docker compose --env-file .env.example config --quiet
       - name: Build application images
         run: docker compose --env-file .env.example build api dashboard
+        
+  shell-scripts-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell script syntax
+        run: |
+          bash -n scripts/start-lite.sh
+          bash -n scripts/stop-lite.sh
+      - name: Run shellcheck if available
+        run: |
+          if command -v shellcheck >/dev/null 2>&1; then
+            shellcheck scripts/start-lite.sh scripts/stop-lite.sh
+          else
+            echo "shellcheck not installed, skipping"
+          fi
+      - name: Smoke test stop-lite.sh with nothing listening
+        run: bash scripts/stop-lite.sh
