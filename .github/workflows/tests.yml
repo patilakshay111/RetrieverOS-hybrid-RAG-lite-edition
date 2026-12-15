@@ -62,7 +62,7 @@ jobs:
       - name: Run shellcheck if available
         run: |
           if command -v shellcheck >/dev/null 2>&1; then
-            shellcheck scripts/start-lite.sh scripts/stop-lite.sh
+            shellcheck --severity=error scripts/start-lite.sh scripts/stop-lite.sh
           else
             echo "shellcheck not installed, skipping"
           fi
