@@ -29,12 +29,18 @@ from redis import Redis
 from redis.exceptions import RedisError
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from rag_pipeline.auth import OIDCVerifier, build_oidc_verifier
 from rag_pipeline.audit import AdminAuditStore
+from rag_pipeline.backup import (
+    MAX_BACKUP_BYTES,
+    RestoreResult,
+    export_workspace,
+    import_workspace,
+)
 from rag_pipeline.cache import RedisAnswerCache, cache_key
 from rag_pipeline.checkpointing import create_postgres_checkpointer
 from rag_pipeline.conversations import (
@@ -165,6 +171,8 @@ class RequestBodyLimitMiddleware:
             return
         is_upload = scope.get("path") == "/v1/ingest" and scope.get("method") == "POST"
         limit = self.max_upload_bytes + 1024 * 1024 if is_upload else 1024 * 1024
+        if scope.get("path") == "/v1/workspace/import" and scope.get("method") == "POST":
+            limit = MAX_BACKUP_BYTES + 1024 * 1024
         content_length = next(
             (
                 value.decode("ascii", errors="ignore")
@@ -1190,6 +1198,57 @@ def create_app(settings: Settings | None = None, service: RAGService | None = No
             raise
         except (OSError, RuntimeError, ValueError) as error:
             raise HTTPException(status_code=503, detail=str(error)) from error
+
+    # Download the selected workspace as a zip. Provider keys are never included.
+    @app.get("/v1/workspace/export")
+    def export_backup(
+        access_context: Annotated[WorkspaceAccessContext, Depends(authorize)],
+    ) -> Response:
+        require_permission(access_context, "documents:read")
+        if configured.qdrant_url:
+            raise HTTPException(status_code=409, detail="Backups support the local index only.")
+        try:
+            content = export_workspace(
+                get_runtime().knowledge_base, conversation_store, access_context
+            )
+        except (OSError, RuntimeError, ValueError, SQLAlchemyError) as error:
+            raise HTTPException(status_code=503, detail="Unable to export workspace.") from error
+        return Response(
+            content,
+            media_type="application/zip",
+            headers={"Content-Disposition": 'attachment; filename="workspace-backup.zip"'},
+        )
+
+    # Restore a backup into the selected workspace.
+    @app.post("/v1/workspace/import", response_model=RestoreResult)
+    async def import_backup(
+        file: Annotated[UploadFile, File()],
+        access_context: Annotated[WorkspaceAccessContext, Depends(authorize)],
+    ) -> RestoreResult:
+        require_permission(access_context, "documents:upload")
+        require_permission(access_context, "documents:update")
+        if not access_context.platform_admin and "admin" not in access_context.roles:
+            raise HTTPException(status_code=403, detail="Only an admin can restore a workspace.")
+        if configured.qdrant_url:
+            raise HTTPException(status_code=409, detail="Backups support the local index only.")
+        enforce_rate_limit(access_context, "ingest")
+        content = await file.read(MAX_BACKUP_BYTES + 1)
+        if len(content) > MAX_BACKUP_BYTES:
+            raise HTTPException(status_code=413, detail="The backup exceeds the size limit.")
+        try:
+            return await run_in_threadpool(
+                import_workspace,
+                get_runtime().knowledge_base,
+                conversation_store,
+                access_context,
+                content,
+            )
+        except PermissionError as error:
+            raise HTTPException(status_code=403, detail=str(error)) from error
+        except ValueError as error:
+            raise HTTPException(status_code=422, detail=str(error)) from error
+        except (OSError, RuntimeError, SQLAlchemyError) as error:
+            raise HTTPException(status_code=503, detail="Unable to restore workspace.") from error
 
     # Delete one indexed document, its chunks, vectors, and raw upload.
     @app.delete("/v1/documents/{source}")

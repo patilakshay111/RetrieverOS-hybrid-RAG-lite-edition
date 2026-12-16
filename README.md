@@ -348,3 +348,21 @@ setup (Python 3.11+ + Node 24), offline tests (`python -m pytest`,
 `npm --prefix web test`), and PR checklist. Please star the repo if you try
 it — it helps others find it. See [docs/LAUNCH_KIT.md](docs/LAUNCH_KIT.md)
 for where we're sharing this and how you can help spread the word.
+## Back up and restore a workspace
+
+```bash
+curl -o workspace-backup.zip http://127.0.0.1:8000/v1/workspace/export
+curl -F file=@workspace-backup.zip http://127.0.0.1:8000/v1/workspace/import
+```
+
+Send the same `X-API-Key` / `X-Workspace-ID` headers you use for other requests.
+The zip holds your source files, their index and your conversations.
+
+Limits:
+
+- Single-user restores between the same RetrieverOS version; local FAISS index only (not Qdrant).
+- Provider API keys are **not** included. Add them again, with the same embedding model.
+- Importing replaces documents that have the same name and keeps the others.
+- Maximum 200 MB zipped, 500 MB unpacked.
+- The zip is not encrypted. Treat it like your documents.
+

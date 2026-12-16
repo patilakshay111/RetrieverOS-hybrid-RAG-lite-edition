@@ -248,5 +248,86 @@ class ConversationStore:
                 for row in rows
             ]
 
+    def export_all(self, scope: AccessContext) -> list[dict]:
+        """Return every conversation in scope with its messages, without paging limits."""
+        owned = (
+            Conversation.user_id == scope.user_id,
+            Conversation.workspace_id == scope.workspace_id,
+        )
+        with Session(self._engine) as session:
+            exported = []
+            for item in session.scalars(
+                select(Conversation).where(*owned).order_by(Conversation.created_at)
+            ).all():
+                messages = session.scalars(
+                    select(ConversationMessage)
+                    .where(
+                        ConversationMessage.conversation_id == item.conversation_id,
+                        ConversationMessage.user_id == scope.user_id,
+                        ConversationMessage.workspace_id == scope.workspace_id,
+                    )
+                    .order_by(ConversationMessage.id)
+                ).all()
+                exported.append(
+                    {
+                        "conversation_id": item.conversation_id,
+                        "title": item.title,
+                        "created_at": _utc(item.created_at),
+                        "updated_at": _utc(item.updated_at),
+                        "messages": [
+                            {"role": m.role, "text": m.text, "created_at": _utc(m.created_at)}
+                            for m in messages
+                        ],
+                    }
+                )
+            return exported
+
+    def restore(self, scope: AccessContext, conversations: list) -> int:
+        """Add backed-up conversations to the scope, skipping ones already there."""
+        added = 0
+        with Session(self._engine) as session, session.begin():
+            for item in conversations:
+                # An ID taken by another scope is replaced by a stable scoped one.
+                fallback = conversation_thread_id(
+                    scope, item.conversation_id, "restore"
+                )
+                new_id = None
+                for candidate in (str(item.conversation_id), fallback):
+                    existing = session.get(Conversation, candidate)
+                    if existing is None:
+                        new_id = candidate
+                        break
+                    if (existing.user_id, existing.workspace_id) == (
+                        scope.user_id,
+                        scope.workspace_id,
+                    ):
+                        break
+                if new_id is None:
+                    continue
+                session.add(
+                    Conversation(
+                        conversation_id=new_id,
+                        user_id=scope.user_id,
+                        workspace_id=scope.workspace_id,
+                        title=item.title,
+                        created_at=item.created_at,
+                        updated_at=item.updated_at,
+                    )
+                )
+                session.add_all(
+                    ConversationMessage(
+                        conversation_id=new_id,
+                        user_id=scope.user_id,
+                        workspace_id=scope.workspace_id,
+                        role=message.role,
+                        text=message.text,
+                        created_at=message.created_at,
+                    )
+                    for message in item.messages
+                )
+                session.flush()
+                added += 1
+        return added
+
     def close(self) -> None:
         self._engine.dispose()
