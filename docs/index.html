@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFF8F5" />
+    <meta
+      name="description"
+      content="RetrieverOS Lite — private, evidence-grounded RAG you can run without Keycloak, Postgres, or Redis. FAISS + BM25 hybrid retrieval, grounded answers with citations, Docling PDFs with OCR."
+    />
+    <title>RetrieverOS Lite — private RAG with per-user keys</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="assets/retrieveros-logo.png" />
+    <style>
+      :root {
+        --bg: #fff8f5;
+        --bg-2: #fff1ec;
+        --card: #ffffff;
+        --ink: #0c1b2a;
+        --muted: #475569;
+        --line: #eadfd9;
+        --accent: #0284c7;
+        --accent-2: #059669;
+        --code-bg: #0f172a;
+        --code-fg: #e2e8f0;
+        --shadow: 0 10px 30px -12px rgba(12, 27, 42, 0.12);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      code, pre { font-family: "JetBrains Mono", ui-monospace, monospace; }
+      .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      nav.top {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(255, 248, 245, 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav.top .row { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+      .brand { font-weight: 800; font-size: 1.05rem; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+      .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+      nav .links { display: flex; gap: 20px; font-size: 0.9rem; }
+      nav .links a { color: var(--muted); }
+      nav .links a:hover { color: var(--ink); text-decoration: none; }
+      .cta-small { background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; }
+      .cta-small:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+      header.hero { padding: 80px 0 40px; }
+      .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+      .badge { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); }
+      h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.02em; }
+      .grad { background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .lead { font-size: 1.15rem; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+      .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--line); }
+      .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+      .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; text-decoration: none; }
+      .btn-ghost { background: var(--card); color: var(--ink); }
+      .btn-ghost:hover { border-color: var(--accent); text-decoration: none; }
+      .codebox {
+        background: var(--code-bg); color: var(--code-fg); border-radius: 12px;
+        padding: 18px 20px; font-size: 0.85rem; overflow-x: auto;
+        box-shadow: var(--shadow); margin-bottom: 16px;
+      }
+      .codebox .prompt { color: #94a3b8; user-select: none; }
+      .codebox .line { display: block; }
+
+      section { padding: 72px 0; }
+      section.alt { background: var(--bg-2); }
+      .section-head { margin-bottom: 36px; }
+      .eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+      h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin: 0 0 10px; letter-spacing: -0.01em; }
+      .section-lead { color: var(--muted); max-width: 720px; margin: 0; }
+
+      .grid { display: grid; gap: 20px; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      @media (max-width: 760px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+      .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+      .card .icon { font-size: 1.6rem; margin-bottom: 10px; }
+
+      .steps { counter-reset: step; }
+      .step { position: relative; padding-left: 44px; margin-bottom: 28px; }
+      .step::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+      .step h3 { margin: 0 0 6px; }
+      .step p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+      .shot { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow); }
+      .shot img { display: block; width: 100%; height: auto; }
+      .shot figcaption { padding: 10px 14px; font-size: 0.8rem; color: var(--muted); background: var(--card); }
+
+      .compare { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      .compare th, .compare td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+      .compare th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+      .compare td code { background: var(--bg-2); padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
+
+      .faq details { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; background: var(--card); }
+      .faq summary { cursor: pointer; font-weight: 600; }
+      .faq details p { color: var(--muted); margin: 10px 0 0; font-size: 0.92rem; }
+
+      footer { padding: 40px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+      footer .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+      .mermaid { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    </style>
+  </head>
+  <body>
+    <nav class="top">
+      <div class="container row">
+        <div class="brand"><span class="dot"></span> RetrieverOS Lite</div>
+        <div class="links">
+          <a href="#quickstart">Quick start</a>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#screens">Screens</a>
+          <a href="#faq">FAQ</a>
+          <a class="cta-small" href="https://github.com/patilakshay111/retrieveros-lite" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="container">
+        <div class="badge-row">
+          <span class="badge">Open source · MIT</span>
+          <span class="badge">Python 3.11+</span>
+          <span class="badge">Node 24</span>
+          <span class="badge">Single-user · SQLite file</span>
+        </div>
+        <h1>Private RAG with <span class="grad">per-user keys</span>,<br />no auth server.</h1>
+        <p class="lead">
+          Single-user-per-key grounded Q&amp;A over your own documents. FAISS dense + BM25 sparse
+          fused with reciprocal rank fusion, grounded answers with per-claim <code>[n]</code> citations,
+          a citation judge, and Docling PDFs with automatic OCR fallback. Two processes, one SQLite file.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/patilakshay111/retrieveros-lite" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-ghost" href="#quickstart">Quick start</a>
+          <a class="btn btn-ghost" href="https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/issues" target="_blank" rel="noopener">Tester feedback</a>
+        </div>
+        <div class="codebox">
+          <span class="line"><span class="prompt">$ </span>git clone https://github.com/patilakshay111/retrieveros-lite.git</span>
+          <span class="line"><span class="prompt">$ </span>cd retrieveros-lite</span>
+          <span class="line"><span class="prompt">$ </span>powershell -ExecutionPolicy Bypass -File scripts/start-lite.ps1</span>
+          <span class="line" style="margin-top:8px; color:#94a3b8;"># → Web http://localhost:5173 · API http://localhost:8000/docs</span>
+        </div>
+        <p style="color: var(--muted); font-size: 0.85rem; margin: 0;">
+          macOS / Linux: <code>bash scripts/start-lite.sh</code>. Manual: two terminals, see <a href="#quickstart">quick start</a>.
+        </p>
+      </div>
+    </header>
+
+    <section id="quickstart" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Quick start</div>
+          <h2>From clone to first answer in 2 minutes</h2>
+          <p class="section-lead">No accounts, no invites, no roles UI. Your sign-in text becomes your identity.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <h3>Clone and start</h3>
+            <p>Run the one-command script. It boots the API on <code>:8000</code> and the web dashboard on <code>:5173</code>.</p>
+            <div class="codebox" style="margin-top:10px;">
+              <span class="line"><span class="prompt">$ </span>powershell -ExecutionPolicy Bypass -File scripts/start-lite.ps1</span>
+            </div>
+          </div>
+          <div class="step">
+            <h3>Sign in</h3>
+            <p>Open <a href="http://localhost:5173">http://localhost:5173</a>. Enter a provider key (<code>oc_sk-…</code>, <code>sk-…</code>) or any 8+ character passphrase. A private workspace is created automatically.</p>
+          </div>
+          <div class="step">
+            <h3>Upload and ask</h3>
+            <p>Upload a document under <strong>Documents</strong>, then ask in <strong>Chat</strong>. The first question names the conversation. Fast mode is on by default (skips judges for speed/cost).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Features</div>
+          <h2>What you get</h2>
+          <p class="section-lead">Everything a private RAG needs, none of the infra it usually demands.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><div class="icon">🔍</div><h3>Hybrid retrieval</h3><p>FAISS dense (top 4K) + in-process BM25 sparse (top K) fused with weighted reciprocal rank fusion. <code>hybrid</code>, <code>dense-only</code>, and <code>sparse</code> modes, plus a <code>/v1/compare</code> view.</p></div>
+          <div class="card"><div class="icon">📎</div><h3>Grounded answers</h3><p>Every factual claim carries <code>[n]</code> citations. An LLM judge verifies each claim against its chunk; a completeness judge scores the answer. Low confidence abstains instead of hallucinating.</p></div>
+          <div class="card"><div class="icon">⚡</div><h3>Fast mode</h3><p>Default on: skips verification + completeness judging — embed + answer only (~half the time/cost). Fast answers are labeled, never silently unverified.</p></div>
+          <div class="card"><div class="icon">👥</div><h3>Character roster</h3><p>Ask "list all characters" and the roster pipeline runs: wide sweep → structured name extraction → per-person grounded profile → cited Sources table. ~2 model calls per character, capped at 12.</p></div>
+          <div class="card"><div class="icon">📄</div><h3>Docling PDFs</h3><p>Layout-aware parsing with per-page sections, automatic OCR fallback for scanned pages. Semantic, recursive, and fixed chunking strategies; semantic chunking keeps a minimum passage size.</p></div>
+          <div class="card"><div class="icon">💬</div><h3>Conversation memory</h3><p>Per-conversation Q&amp;A history persisted in SQLite, survives restarts and workspace switches. Titles auto-generated from the first question; delete documents or conversations any time.</p></div>
+          <div class="card"><div class="icon">🤝</div><h3>Human touch</h3><p>Greetings, thanks, farewells, and acks answer instantly with no model call. Repeated identical questions served from a bounded in-memory cache (per user, per index generation).</p></div>
+          <div class="card"><div class="icon">🔐</div><h3>Per-user isolation</h3><p>Your sign-in text is SHA-256 hashed into your user ID. Workspaces, documents, conversations, keys, and settings are all scoped to it. Provider keys are Fernet-encrypted at rest, never returned or logged.</p></div>
+          <div class="card"><div class="icon">🧩</div><h3>Multi-workspace primitives</h3><p>Workspace, member, role, and invitation routes exist for when you outgrow single-user. The lite UI hides most of it; the API keeps them.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">How it works</div>
+          <h2>From upload to verified answer</h2>
+          <p class="section-lead">Ingest builds an immutable index generation; ask runs the hybrid pipeline with an abstention gate.</p>
+        </div>
+        <div class="grid grid-2">
+          <div>
+            <h3 style="margin-top:0;">Ingest: upload → searchable index</h3>
+            <div class="mermaid">
+flowchart LR
+  upload["Upload PDF / md / txt / html"] --> parse["Docling (PDF) or text loaders"]
+  parse --> chunk["Chunk: semantic / recursive / fixed"]
+  chunk --> embed["Embed chunks"]
+  embed --> dedupe["Drop near-duplicates"]
+  dedupe --> faiss["FAISS IndexFlatIP + chunks.json"]
+  faiss --> current["Atomically publish CURRENT"]
+  current --> ready["Ready to query"]
+            </div>
+          </div>
+          <div>
+            <h3 style="margin-top:0;">Ask: question → verified answer</h3>
+            <div class="mermaid">
+flowchart LR
+  q["Question + history"] --> st{"Small talk?"}
+  st -- Yes --> direct["Instant reply, no model call"]
+  st -- No --> emb["Embed question"]
+  emb --> hybrid["FAISS dense + BM25 sparse, RRF fusion"]
+  hybrid --> gate{"Confidence >= threshold?"}
+  gate -- No --> abstain["Honest abstention + closest docs"]
+  gate -- Yes --> gen["Generate grounded answer with [n]"]
+  gen --> fast{"Fast mode?"}
+  fast -- Yes --> done["Answer + sources, flagged fast"]
+  fast -- No --> verify["Batch citation check"]
+  verify --> complete["Completeness judge"]
+  complete --> score["Blend score"]
+  score --> done
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Screens</div>
+          <h2>The dashboard</h2>
+          <p class="section-lead">Chat · Documents · API Key. Pastel glass theme, markdown + KaTeX math rendering.</p>
+        </div>
+        <div class="grid grid-2">
+          <figure class="shot"><img src="screenshots/page-login.png" alt="Sign in" loading="lazy" /><figcaption>Sign in with a provider key or passphrase.</figcaption></figure>
+          <figure class="shot"><img src="screenshots/page-documents.png" alt="Documents" loading="lazy" /><figcaption>Documents indexed with strategy picker.</figcaption></figure>
+          <figure class="shot"><img src="screenshots/page-chat-new.png" alt="Chat" loading="lazy" /><figcaption>Grounded answer with citations and Sources footer.</figcaption></figure>
+          <figure class="shot"><img src="screenshots/q1-resume.png" alt="Resume answer" loading="lazy" /><figcaption>Resume summary with citations.</figcaption></figure>
+          <figure class="shot"><img src="screenshots/q2-projectile.png" alt="Physics math" loading="lazy" /><figcaption>Physics formulas with rendered math.</figcaption></figure>
+          <figure class="shot"><img src="screenshots/q3-roster.png" alt="Character roster" loading="lazy" /><figcaption>Character roster with Sources.</figcaption></figure>
+        </div>
+        <div style="margin-top:28px;">
+          <figure class="shot"><img src="demo.gif" alt="Demo session" loading="lazy" /><figcaption>25 s demo: ask your documents, get cited answers.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="providers" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Providers</div>
+          <h2>Pick chat and embeddings independently</h2>
+          <p class="section-lead">Everything except Anthropic chat runs over OpenAI-compatible endpoints.</p>
+        </div>
+        <table class="compare">
+          <thead><tr><th>Provider</th><th>Chat default</th><th>Embeddings default</th><th>Key looks like</th></tr></thead>
+          <tbody>
+            <tr><td>OpenCode Go (recommended)</td><td><code>deepseek-v4.1-flash</code></td><td><code>text-embedding-3-small</code></td><td><code>oc_sk-…</code></td></tr>
+            <tr><td>OpenAI</td><td><code>gpt-4o-mini</code></td><td><code>text-embedding-3-small</code></td><td><code>sk-…</code></td></tr>
+            <tr><td>Google Gemini (free tier)</td><td><code>gemini-2.0-flash</code></td><td><code>text-embedding-004</code></td><td><code>AIza…</code></td></tr>
+            <tr><td>Anthropic Claude</td><td><code>claude-haiku-4-5</code></td><td><em>uses OpenAI-style key</em></td><td><code>sk-ant-…</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="api">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">API</div>
+          <h2>All under <code>/v1</code></h2>
+          <p class="section-lead">Bearer = your key via <code>X-API-Key</code>. FastAPI docs at <code>/docs</code>.</p>
+        </div>
+        <table class="compare">
+          <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /healthz, /readyz</code></td><td>Liveness / readiness (no auth)</td></tr>
+            <tr><td><code>POST /v1/ingest</code></td><td>Upload + chunk + embed; <code>strategy</code> = recursive/semantic/fixed</td></tr>
+            <tr><td><code>GET/DELETE /v1/documents</code></td><td>Inventory / full removal (chunks, vectors, raw file)</td></tr>
+            <tr><td><code>POST /v1/ask</code></td><td>Grounded answer; <code>fast: true</code> (default) skips judges</td></tr>
+            <tr><td><code>POST /v1/compare</code></td><td>Hybrid vs dense-only side by side</td></tr>
+            <tr><td><code>POST /v1/roster</code></td><td>Character roster table for the workspace corpus</td></tr>
+            <tr><td><code>GET/POST /v1/conversations</code></td><td>Conversation list / history</td></tr>
+            <tr><td><code>GET/PUT /v1/settings/llm</code></td><td>Provider + model selection and per-purpose keys</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Questions</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Is there a username/password?</summary>
+            <p>No. Your sign-in text IS your identity: its SHA-256 hash becomes your user ID. Workspaces, documents, conversations, saved keys, and settings are all scoped to it. The text is never stored.</p>
+          </details>
+          <details>
+            <summary>Can I expose it to the internet?</summary>
+            <p>This is a single-user, single-instance build (SQLite + local FAISS files, in-memory caches). Keep <code>APP_ENV=development</code> and put auth/HTTPS/rate limiting in front before exposing publicly.</p>
+          </details>
+          <details>
+            <summary>What got removed vs the full RetrieverOS?</summary>
+            <p>Keycloak + broker JAR, Qdrant (local FAISS snapshots), Postgres (SQLite file), Redis (no-op in-memory), Mailpit/SMTP, torch + sentence-transformers (reranker off). Re-add via <code>pip install .[postgres|vectors|cache|rerank]</code>.</p>
+          </details>
+          <details>
+            <summary>How do I back up?</summary>
+            <p>Back up <code>data/runtime/</code> — it holds the SQLite DB (encrypted keys), the FAISS index, and raw uploads.</p>
+          </details>
+          <details>
+            <summary>Does fast mode skip grounding?</summary>
+            <p>Fast mode skips verification + completeness judging only. Answers still carry <code>[n]</code> citations; they are labeled "fast", never silently unverified.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container row">
+        <div>RetrieverOS Lite · MIT licensed · <a href="https://github.com/patilakshay111/retrieveros-lite">github.com/patilakshay111/retrieveros-lite</a></div>
+        <div>Contributions welcome — see <a href="https://github.com/patilakshay111/retrieveros-lite/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a></div>
+      </div>
+    </footer>
+
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+      mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });
+    </script>
+  </body>
+</html>
