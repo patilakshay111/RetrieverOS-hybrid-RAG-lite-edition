@@ -105,7 +105,8 @@
       .shot img { display: block; width: 100%; height: auto; }
       .shot figcaption { padding: 10px 14px; font-size: 0.8rem; color: var(--muted); background: var(--card); }
 
-      .compare { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      .compare { width: 100%; border-collapse: collapse; font-size: 0.9rem; table-layout: fixed; }
+      .compare th, .compare td { word-break: break-word; }
       .compare th, .compare td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
       .compare th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
       .compare td code { background: var(--bg-2); padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
@@ -221,10 +222,10 @@
           <h2>From upload to verified answer</h2>
           <p class="section-lead">Ingest builds an immutable index generation; ask runs the hybrid pipeline with an abstention gate.</p>
         </div>
-        <div class="grid grid-2">
+        <div style="display:flex; flex-direction:column; gap:24px;">
           <div>
             <h3 style="margin-top:0;">Ingest: upload → searchable index</h3>
-            <div class="mermaid">
+            <div class="mermaid" style="min-height:220px;">
 flowchart LR
   upload["Upload PDF / md / txt / html"] --> parse["Docling (PDF) or text loaders"]
   parse --> chunk["Chunk: semantic / recursive / fixed"]
@@ -237,7 +238,7 @@ flowchart LR
           </div>
           <div>
             <h3 style="margin-top:0;">Ask: question → verified answer</h3>
-            <div class="mermaid">
+            <div class="mermaid" style="min-height:260px;">
 flowchart LR
   q["Question + history"] --> st{"Small talk?"}
   st -- Yes --> direct["Instant reply, no model call"]
@@ -265,6 +266,9 @@ flowchart LR
           <h2>The dashboard</h2>
           <p class="section-lead">Chat · Documents · API Key. Pastel glass theme, markdown + KaTeX math rendering.</p>
         </div>
+        <div style="margin-bottom:28px;">
+          <figure class="shot"><img src="demo.gif" alt="Demo session" loading="lazy" /><figcaption>25 s demo: ask your documents, get cited answers.</figcaption></figure>
+        </div>
         <div class="grid grid-2">
           <figure class="shot"><img src="screenshots/page-login.png" alt="Sign in" loading="lazy" /><figcaption>Sign in with a provider key or passphrase.</figcaption></figure>
           <figure class="shot"><img src="screenshots/page-documents.png" alt="Documents" loading="lazy" /><figcaption>Documents indexed with strategy picker.</figcaption></figure>
@@ -272,9 +276,6 @@ flowchart LR
           <figure class="shot"><img src="screenshots/q1-resume.png" alt="Resume answer" loading="lazy" /><figcaption>Resume summary with citations.</figcaption></figure>
           <figure class="shot"><img src="screenshots/q2-projectile.png" alt="Physics math" loading="lazy" /><figcaption>Physics formulas with rendered math.</figcaption></figure>
           <figure class="shot"><img src="screenshots/q3-roster.png" alt="Character roster" loading="lazy" /><figcaption>Character roster with Sources.</figcaption></figure>
-        </div>
-        <div style="margin-top:28px;">
-          <figure class="shot"><img src="demo.gif" alt="Demo session" loading="lazy" /><figcaption>25 s demo: ask your documents, get cited answers.</figcaption></figure>
         </div>
       </div>
     </section>
