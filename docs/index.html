@@ -102,7 +102,7 @@
       .step p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
       .shot { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; box-shadow: var(--shadow); }
-      .shot img { display: block; width: 100%; height: auto; }
+      .shot img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: contain; background: #fafafa; }
       .shot figcaption { padding: 10px 14px; font-size: 0.8rem; color: var(--muted); background: var(--card); }
 
       .compare { width: 100%; border-collapse: collapse; font-size: 0.9rem; table-layout: fixed; }
@@ -225,7 +225,7 @@
         <div style="display:flex; flex-direction:column; gap:24px;">
           <div>
             <h3 style="margin-top:0;">Ingest: upload → searchable index</h3>
-            <div class="mermaid" style="min-height:220px;">
+            <div class="mermaid" style="min-height:150px; max-height:260px;">
 flowchart LR
   upload["Upload PDF / md / txt / html"] --> parse["Docling (PDF) or text loaders"]
   parse --> chunk["Chunk: semantic / recursive / fixed"]
@@ -238,7 +238,7 @@ flowchart LR
           </div>
           <div>
             <h3 style="margin-top:0;">Ask: question → verified answer</h3>
-            <div class="mermaid" style="min-height:260px;">
+            <div class="mermaid" style="min-height:180px; max-height:300px;">
 flowchart LR
   q["Question + history"] --> st{"Small talk?"}
   st -- Yes --> direct["Instant reply, no model call"]
@@ -267,15 +267,15 @@ flowchart LR
           <p class="section-lead">Chat · Documents · API Key. Pastel glass theme, markdown + KaTeX math rendering.</p>
         </div>
         <div style="margin-bottom:28px;">
-          <figure class="shot"><img src="demo.gif" alt="Demo session" loading="lazy" /><figcaption>25 s demo: ask your documents, get cited answers.</figcaption></figure>
+          <figure class="shot"><img src="demo.gif" alt="Demo: ask your documents, get cited answers" loading="lazy" /><figcaption>25 s demo: ask your documents, get cited answers.</figcaption></figure>
         </div>
         <div class="grid grid-2">
-          <figure class="shot"><img src="screenshots/page-login.png" alt="Sign in" loading="lazy" /><figcaption>Sign in with a provider key or passphrase.</figcaption></figure>
-          <figure class="shot"><img src="screenshots/page-documents.png" alt="Documents" loading="lazy" /><figcaption>Documents indexed with strategy picker.</figcaption></figure>
-          <figure class="shot"><img src="screenshots/page-chat-new.png" alt="Chat" loading="lazy" /><figcaption>Grounded answer with citations and Sources footer.</figcaption></figure>
-          <figure class="shot"><img src="screenshots/q1-resume.png" alt="Resume answer" loading="lazy" /><figcaption>Resume summary with citations.</figcaption></figure>
-          <figure class="shot"><img src="screenshots/q2-projectile.png" alt="Physics math" loading="lazy" /><figcaption>Physics formulas with rendered math.</figcaption></figure>
-          <figure class="shot"><img src="screenshots/q3-roster.png" alt="Character roster" loading="lazy" /><figcaption>Character roster with Sources.</figcaption></figure>
+          <figure class="shot"><img src="https://github.com/user-attachments/assets/88b4de66-bceb-4998-9de6-b8797f14a40b" alt="Sign in with your provider key" loading="lazy" /><figcaption>Sign in with your provider key.</figcaption></figure>
+          <figure class="shot"><img src="https://github.com/user-attachments/assets/632ff58a-be13-468d-8ce0-933133910bee" alt="Add provider keys under API Key" loading="lazy" /><figcaption>Add provider keys under API Key.</figcaption></figure>
+          <figure class="shot"><img src="https://github.com/user-attachments/assets/0b08acfc-5302-4db7-b44d-a8d509011c11" alt="Documents indexed" loading="lazy" /><figcaption>Documents indexed.</figcaption></figure>
+          <figure class="shot"><img src="https://github.com/user-attachments/assets/1098d9bf-31f3-4b90-9d2f-7d5bf43d1699" alt="Resume summary with citations" loading="lazy" /><figcaption>Resume summary with citations.</figcaption></figure>
+          <figure class="shot"><img src="https://github.com/user-attachments/assets/85b2ac4b-3426-4bdf-a4e2-75266d35e55b" alt="Physics formulas with rendered math" loading="lazy" /><figcaption>Physics formulas with rendered math.</figcaption></figure>
+          <figure class="shot"><img src="https://github.com/user-attachments/assets/fe3ba500-7e5d-4f5a-a288-236016053efa" alt="Character roster with Sources" loading="lazy" /><figcaption>Character roster with Sources.</figcaption></figure>
         </div>
       </div>
     </section>
