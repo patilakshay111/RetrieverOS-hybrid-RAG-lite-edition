@@ -15,17 +15,17 @@ Dashboard: http://localhost:5173 (Chat · Documents · API Key) — API: http://
 
 ## Demo — real session, real documents
 
-![Demo: ask your documents, get cited answers](docs/demo.gif)
+![Demo: ask your documents, get cited answers](docs/demo.webp)
 
 | Sign in | API key |
 | :---: | :---: |
-| <img alt="Sign in with your provider key" src="https://github.com/user-attachments/assets/88b4de66-bceb-4998-9de6-b8797f14a40b" /> | <img alt="Add provider keys under API Key" src="https://github.com/user-attachments/assets/632ff58a-be13-468d-8ce0-933133910bee" /> |
+| <img alt="Sign in with your provider key" src="docs/screenshots/signin.webp" /> | <img alt="Add provider keys under API Key" src="docs/screenshots/apikey.webp" /> |
 | Documents | Resume answer |
 | :---: | :---: |
-| <img alt="Documents indexed" src="https://github.com/user-attachments/assets/0b08acfc-5302-4db7-b44d-a8d509011c11" /> | <img alt="Resume summary with citations" src="https://github.com/user-attachments/assets/1098d9bf-31f3-4b90-9d2f-7d5bf43d1699" /> |
+| <img alt="Documents indexed" src="docs/screenshots/documents.webp" /> | <img alt="Resume summary with citations" src="docs/screenshots/resume.webp" /> |
 | Physics math | Character roster |
 | :---: | :---: |
-| <img alt="Physics formulas with rendered math" src="https://github.com/user-attachments/assets/85b2ac4b-3426-4bdf-a4e2-75266d35e55b" /> | <img alt="Character roster with Sources" src="https://github.com/user-attachments/assets/fe3ba500-7e5d-4f5a-a288-236016053efa" /> |
+| <img alt="Physics formulas with rendered math" src="docs/screenshots/physics.webp" /> | <img alt="Character roster with Sources" src="docs/screenshots/roster.webp" /> |
 
 > **Call for testers — 10 minutes can shape v0.2.** Start below, upload any
 > PDF, ask 5 questions, then post what worked / what broke in
@@ -156,8 +156,9 @@ Notes:
   gradient headings, suggestion chips, typing dots, per-turn chat bubbles,
   markdown + KaTeX math rendering, Sources footers with expandable
   "How this was checked" verification details.
-- **Docling PDFs** — layout-aware parsing with per-page sections (keep the
-  layout model cached after the first PDF). Semantic, recursive, and fixed
+- **Docling PDFs** — layout-aware parsing with per-page sections (models warm up
+  in the background at startup, so the first upload stays fast; set
+  `DOCLING_PRELOAD=false` to keep startup minimal). Semantic, recursive, and fixed
   chunking strategies. Semantic chunking keeps a minimum passage size so
   novels don't shatter into sentence confetti.
 
