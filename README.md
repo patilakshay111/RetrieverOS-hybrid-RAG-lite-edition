@@ -1,6 +1,6 @@
 # RetrieverOS Lite — private RAG with per-user keys
 
-[![tests](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/actions/workflows/tests.yml/badge.svg)](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/actions/workflows/tests.yml)
+[![tests](https://github.com/patilakshay111/retrieveros/actions/workflows/tests.yml/badge.svg)](https://github.com/patilakshay111/retrieveros/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![python: 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![node: 24](https://img.shields.io/badge/node-24-brightgreen.svg)](web/package.json)
@@ -29,7 +29,7 @@ Dashboard: http://localhost:5173 (Chat · Documents · API Key) — API: http://
 
 > **Call for testers — 10 minutes can shape v0.2.** Start below, upload any
 > PDF, ask 5 questions, then post what worked / what broke in
-> [**Issues → Tester feedback**](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/issues).
+> [**Issues → Tester feedback**](https://github.com/patilakshay111/retrieveros/issues).
 > No signup needed — enter with any 8+ character passphrase, add a real
 > provider key only when you want model answers.
 
@@ -341,12 +341,12 @@ sentence-transformers (reranker off, `RERANKER_ENABLED=false`).
 - [ ] Mobile layout pass for Documents + Chat
 - [ ] Import/export workspace (zip) for backup/sharing
 
-Pick one from [Issues](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+Pick one from [Issues](https://github.com/patilakshay111/retrieveros/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 or open a tester-feedback issue — small PRs welcome.
 
 ## Contributing
 
-Testers and contributors wanted — pick one from [good first issues](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — we respond within 24h.
+Testers and contributors wanted — pick one from [good first issues](https://github.com/patilakshay111/retrieveros/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) — we respond within 24h.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for
 setup (Python 3.11+ + Node 24), offline tests (`python -m pytest`,
@@ -358,14 +358,14 @@ for where we're sharing this and how you can help spread the word.
 
 Thanks to everyone testing and contributing 🙏
 
-[![Contributors](https://img.shields.io/github/contributors/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition)](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/graphs/contributors)
-<a href="https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=patilakshay111/RetrieverOS-hybrid-RAG-lite-edition" alt="Contributors" />
+[![Contributors](https://img.shields.io/github/contributors/patilakshay111/retrieveros)](https://github.com/patilakshay111/retrieveros/graphs/contributors)
+<a href="https://github.com/patilakshay111/retrieveros/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=patilakshay111/retrieveros" alt="Contributors" />
 </a>
 
 ## ⭐ Star History
 
 Give it a ⭐ — it helps others find it.
 
-[![Stars](https://img.shields.io/github/stars/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition?style=social)](https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition/stargazers)
-[![Star History Chart](https://api.star-history.com/svg?repos=patilakshay111/RetrieverOS-hybrid-RAG-lite-edition&type=Date)](https://star-history.com/#patilakshay111/RetrieverOS-hybrid-RAG-lite-edition&Date)
+[![Stars](https://img.shields.io/github/stars/patilakshay111/retrieveros?style=social)](https://github.com/patilakshay111/retrieveros/stargazers)
+[![Star History Chart](https://api.star-history.com/svg?repos=patilakshay111/retrieveros&type=Date)](https://star-history.com/#patilakshay111/retrieveros&Date)

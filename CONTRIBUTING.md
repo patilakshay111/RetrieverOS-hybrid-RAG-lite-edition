@@ -18,8 +18,8 @@ Requires **Python 3.11+** and **Node 24+**.
 
 ```powershell
 # 1. Clone + env
-git clone https://github.com/patilakshay111/RetrieverOS-hybrid-RAG-lite-edition.git
-cd RetrieverOS-hybrid-RAG-lite-edition
+git clone https://github.com/patilakshay111/retrieveros.git
+cd retrieveros
 copy .env.lite.example .env   # or .env.example; add your provider key
 
 # 2. Backend
